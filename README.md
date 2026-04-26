@@ -53,7 +53,7 @@ See the [paper](#) for full results including ΔDEO and ablations on the bias-fa
 ### Installation
 
 ```bash
-git clone https://github.com/<your-username>/ConceptDeBias.git
+git clone https://github.com/<WangXL-nku/ConceptDeBias.git
 cd ConceptDeBias
 pip install -r requirements.txt
 ```
