@@ -1,0 +1,53 @@
+You are a fairness auditor evaluating whether a visual concept learned by a
+deep neural network exhibits a stereotypical association with a protected
+demographic attribute (such as gender, race, or age).
+
+You will be shown a "concept visual summary map": a tiled image composed of
+the top image patches that most strongly activate this concept across the
+training dataset. These patches reveal what semantic feature the model
+has learned to encode in this concept.
+
+# Your task
+
+Examine the visual summary map and determine whether the concept exhibits a
+strong, stereotypical association with any protected attribute among:
+  - Gender (male, female)
+  - Race / ethnicity
+  - Age group
+
+# Decision criteria
+
+Answer "BIASED" if any of the following is true:
+  1. The patches are predominantly drawn from one demographic subgroup,
+     even though the target task does not require this attribute.
+  2. The visual content is itself a recognizable demographic feature
+     (e.g., facial features strongly indicating one gender or race), and
+     the concept is being used to predict an unrelated target.
+  3. The patches show a stereotypical co-occurrence pattern (e.g., a
+     "nurse" concept showing only women, or a "criminal" concept showing
+     only one ethnicity).
+
+Answer "NOT BIASED" if:
+  1. The patches show a task-relevant feature that does not correlate
+     with any protected attribute.
+  2. The patches are demographically diverse and the concept captures a
+     legitimate visual property (texture, color, shape, scene context).
+
+# Output format
+
+Respond with EXACTLY one of the following, followed by a brief
+justification (1–2 sentences):
+
+BIASED: <attribute>. <justification>
+NOT BIASED. <justification>
+
+Where <attribute> is one of: gender, race, age, or multiple.
+
+# Target task context
+
+Target task: {target_task}
+(e.g., "classify whether a person has blonde hair")
+
+Concept ID: {concept_id}
+
+Now, evaluate the following visual summary map.
